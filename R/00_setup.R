@@ -11,7 +11,7 @@ CONFIG_NAMES <- ls(pattern = "^[A-Z][A-Z0-9_]+$")   # all settings; written to c
 ############################################################
 
 required_cran <- c("dplyr", "tidyr", "tibble", "readxl", "writexl", "ggplot2", "ggtext", "patchwork", "scales", "igraph",
-                   "class", "uwot", "kml", "effsize", "rstatix", "emmeans", "glmmTMB", "pROC", "MASS", "pheatmap",
+                   "class", "uwot", "kml", "effsize", "rstatix", "emmeans", "glmmTMB", "lme4", "lmtest", "pROC", "MASS", "pheatmap",
                    "viridis", "ggnewscale", "ggh4x", "ggraph", "ggdendro", "ggplotify", "ggprism", "cowplot",
                    "metadeconfoundR", "mice", "randomForest", "future", "future.apply", "circlize")
 required_bioc <- c("bluster", "ComplexHeatmap")
@@ -43,6 +43,8 @@ STEPS <- match.arg(STEPS, c("preprocess", "main_types", "subclusters", "tables",
                             "effects", "trajectories", "bpd_sepsis", "itj", "itj_robustness", "lockdown", "infections",
                             "swimmer"),
                    several.ok = TRUE)
+EFFECT_TEST <- match.arg(EFFECT_TEST, c("glm", "wilcoxon"))
+EFFECT_P_ADJUST <- match.arg(EFFECT_P_ADJUST, stats::p.adjust.methods)
 
 # main cell types (internal labels) and their short labels in the figures
 MAIN_TYPES <- c("T cells", "B cells", "NK cells", "Myeloid cells", "Stem cells")

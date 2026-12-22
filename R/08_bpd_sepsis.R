@@ -1,6 +1,7 @@
 ############################################################
 # 08_bpd_sepsis.R - sourced by run_pipeline.R
 # Fig. 4 and Extended Data Fig. 7: effect sizes of cell frequencies for late-onset sepsis (LONS) and BPD per timepoint.
+# Stars: q < EFFECT_ALPHA (settings EFFECT_TEST, EFFECT_P_ADJUST in run_pipeline.R).
 ############################################################
 
 step_bpd_sepsis <- function() {
@@ -11,14 +12,15 @@ step_bpd_sepsis <- function() {
   fig <- mk(DIR$fig, "bpd_sepsis")
 
   run <- function(freq, features, outcome, file, groups, colors, title, name) {
+    id <- child_id(freq)
     contr <- lapply(stats::setNames(TP_LEVELS, TP_LEVELS), function(tp) {
       i <- freq$timepoint == tp
-      list(x = freq[i, features], y = outcome[i])
+      list(x = freq[i, features], y = outcome[i], id = id[i])
     })
     res <- effect_table(contr)
     out <- effect_heatmap(res, TP_LEVELS, groups, colors, file.path(fig, file), "manual",
                           signif_only = TRUE, q_cutoff = 0.33, width = 17, title = title)
-    write_tbl(out, name)
+    write_tbl(out, paste0(name, effect_tag()))
   }
 
   for (set in c("pbmc", "mct")) {
