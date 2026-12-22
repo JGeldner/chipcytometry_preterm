@@ -124,12 +124,18 @@ MYELOID_UMAP_YMAX <- 5                # a few outlying cells above this value ar
 
 # ---- effect sizes and trajectories ------------------------------------------------------
 TRAJECTORY_COLORS <- c("#9933FF", "#FFC000", "#00CCFF", "#FF66FF", "#FF0000", "#00FF00")
+EFFECT_TEST     <- "glm"    # test of the effect size heatmaps: "glm" (Gaussian GLM, GLMM with a random intercept per infant where an infant
+                            # has several samples in a contrast) or "wilcoxon" (rank-sum test)
+EFFECT_P_ADJUST <- "BH"     # adjustment of the P values across the subclusters of a heatmap column: a method of p.adjust or "none"
+EFFECT_ALPHA    <- 0.05     # a star is drawn if q (EFFECT_P_ADJUST = "none": P) is below this value
+# Files of other settings than the default (GLM, BH) get the suffix _<EFFECT_TEST>_<EFFECT_P_ADJUST>.
 TRAJECTORY_K     <- list(fig3 = 6, fig2 = NA, ed5f = 6, ed2f = NA)    # NA: number of clusters with the highest Calinski-Harabatz criterion
 TRAJECTORY_ORDER <- list(fig3 = paste("Group", c("C", "A", "B", "D", "F", "E")),
                          fig2 = paste("Group", c("C", "D", "A", "F", "B", "E")),
                          ed5f = paste("Group", c("E", "C", "A", "D", "F", "B")),
                          ed2f = paste("Group", c("C", "D", "A", "F", "B", "E")))
-# groups of the subclusters in the heatmaps (rows are ordered by the mean absolute effect size within a group)
+# groups of the subclusters in the heatmaps (rows are ordered by the mean absolute effect size within a group).
+# Fig. 4 (lons_*, bpd_*): all listed subclusters are drawn; subclusters that pass the filters but are not listed are added at the end without a group.
 EFFECT_GROUPS <- list(
   fig2 = list(descending_late  = c("B1", "B5", "M1", "M6", "M7", "M9", "NK1", "NK3"),
               descending_early = c("T4", "T13", "B2", "B3", "M3", "NK2", "NK4", "ST2"),
